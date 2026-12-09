@@ -10,6 +10,10 @@ Optional:
         - resource_set_status (optional)
         - resource_type_list (optional)
         - update_token (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -22,6 +26,11 @@ EOT
       resource_type_list  = optional(list(string))
       update_token        = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

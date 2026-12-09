@@ -14,5 +14,14 @@ resource "aws_fms_resource_set" "fms_resource_sets" {
       update_token        = resource_set.value.update_token
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
